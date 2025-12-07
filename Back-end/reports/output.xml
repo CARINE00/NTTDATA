@@ -1,0 +1,411 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.0 (Python 3.14.1 on darwin)" generated="2025-12-07T19:00:05.675897" rpa="false" schemaversion="5">
+<suite id="s1" name="Books Suite" source="/Users/carinemonte/Documents/NTTDATA/Back-end/tests/books_suite.robot">
+<kw name="Criar Sessao Fake API" owner="books_keywords" type="SETUP">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-12-07T19:00:05.762693" level="INFO">Creating Session using : alias=fakeapi, url=https://fakerestapi.azurewebsites.net, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>fakeapi</arg>
+<arg>${BASE_URL}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-12-07T19:00:05.762557" elapsed="0.000290"/>
+</kw>
+<status status="PASS" start="2025-12-07T19:00:05.762122" elapsed="0.000793"/>
+</kw>
+<test id="s1-t1" name="Criar book válido" line="13">
+<kw name="Gerar Payload Book Valido" owner="data_factory">
+<msg time="2025-12-07T19:00:05.763679" level="INFO">${payload} = {'id': 0, 'title': 'Livro de Automação cd763ec0', 'description': 'Book criado via teste automatizado', 'pageCount': 250, 'publishDate': '2025-12-07T22:00:05.763291Z'}</msg>
+<var>${payload}</var>
+<doc>Gera um payload válido para criação de book.</doc>
+<status status="PASS" start="2025-12-07T19:00:05.763213" elapsed="0.000484"/>
+</kw>
+<kw name="Criar Book" owner="books_keywords">
+<kw name="Post Request" owner="RequestsLibrary">
+<msg time="2025-12-07T19:00:05.764027" level="WARN">Keyword 'RequestsLibrary.Post Request' is deprecated. Please use `POST On Session` instead.</msg>
+<msg time="2025-12-07T19:00:06.647260" level="INFO">POST Request : url=https://fakerestapi.azurewebsites.net/api/v1/Books 
+ path_url=/api/v1/Books 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '176', 'Content-Type': 'application/json'} 
+ body=b'{"id": 0, "title": "Livro de Automa\\u00e7\\u00e3o cd763ec0", "description": "Book criado via teste automatizado", "pageCount": 250, "publishDate": "2025-12-07T22:00:05.763291Z"}' 
+ </msg>
+<msg time="2025-12-07T19:00:06.647630" level="INFO">POST Response : url=https://fakerestapi.azurewebsites.net/api/v1/Books 
+ status=200, reason=OK 
+ headers={'Content-Type': 'application/json; charset=utf-8; v=1.0', 'Date': 'Sun, 07 Dec 2025 22:00:06 GMT', 'Server': 'Kestrel', 'Transfer-Encoding': 'chunked', 'api-supported-versions': '1.0'} 
+ body={"id":0,"title":"Livro de Automação cd763ec0","description":"Book criado via teste automatizado","pageCount":250,"excerpt":null,"publishDate":"2025-12-07T22:00:05.763291Z"} 
+ </msg>
+<msg time="2025-12-07T19:00:06.647849" level="INFO">/Users/carinemonte/Documents/NTTDATA/venv/lib/python3.14/site-packages/urllib3/connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'fakerestapi.azurewebsites.net'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-12-07T19:00:06.648327" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>fakeapi</arg>
+<arg>${BOOKS_PATH}</arg>
+<arg>json=${payload}</arg>
+<doc>*DEPRECATED* Please use `POST On Session` instead.</doc>
+<status status="PASS" start="2025-12-07T19:00:05.764010" elapsed="0.884387"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2025-12-07T19:00:06.648661" elapsed="0.000164"/>
+</return>
+<msg time="2025-12-07T19:00:06.649107" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>${payload}</arg>
+<status status="PASS" start="2025-12-07T19:00:05.763832" elapsed="0.885319"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-12-07T19:00:06.650848" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${response.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-12-07T19:00:06.649571" elapsed="0.001458"/>
+</kw>
+<kw name="Converter Corpo Para Json" owner="books_keywords">
+<kw name="To Json" owner="RequestsLibrary">
+<msg time="2025-12-07T19:00:06.652201" level="WARN">Keyword 'RequestsLibrary.To Json' is deprecated. Please use ${resp.json()} instead. Have a look at the improved HTML output as pretty printing replacement.</msg>
+<msg time="2025-12-07T19:00:06.653034" level="INFO">To JSON using : content={"id":0,"title":"Livro de Automação cd763ec0","description":"Book criado via teste automatizado","pageCount":250,"excerpt":null,"publishDate":"2025-12-07T22:00:05.763291Z"} </msg>
+<msg time="2025-12-07T19:00:06.653072" level="INFO">To JSON using : pretty_print=False </msg>
+<msg time="2025-12-07T19:00:06.653172" level="INFO">${body} = {'id': 0, 'title': 'Livro de Automação cd763ec0', 'description': 'Book criado via teste automatizado', 'pageCount': 250, 'excerpt': None, 'publishDate': '2025-12-07T22:00:05.763291Z'}</msg>
+<var>${body}</var>
+<arg>${response.content}</arg>
+<doc>*DEPRECATED* Please use ${resp.json()} instead. Have a look at the improved HTML output as pretty printing replacement.</doc>
+<status status="PASS" start="2025-12-07T19:00:06.652147" elapsed="0.001051"/>
+</kw>
+<return>
+<value>${body}</value>
+<status status="PASS" start="2025-12-07T19:00:06.653273" elapsed="0.000068"/>
+</return>
+<msg time="2025-12-07T19:00:06.653521" level="INFO">${body} = {'id': 0, 'title': 'Livro de Automação cd763ec0', 'description': 'Book criado via teste automatizado', 'pageCount': 250, 'excerpt': None, 'publishDate': '2025-12-07T22:00:05.763291Z'}</msg>
+<var>${body}</var>
+<arg>${response}</arg>
+<status status="PASS" start="2025-12-07T19:00:06.651551" elapsed="0.001997"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2025-12-07T19:00:06.654466" level="INFO">${BOOK_ID} = 0</msg>
+<arg>${BOOK_ID}</arg>
+<arg>${body["id"]}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2025-12-07T19:00:06.653752" elapsed="0.000773"/>
+</kw>
+<kw name="Validar Book Igual Ao Payload" owner="books_keywords">
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<arg>${body["pageCount"]}</arg>
+<arg>${payload["pageCount"]}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-12-07T19:00:06.655109" elapsed="0.000883"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>'${body["title"]}' == '${payload["title"]}'</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2025-12-07T19:00:06.656118" elapsed="0.001291"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>'${body["description"]}' == '${payload["description"]}'</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2025-12-07T19:00:06.657530" elapsed="0.001166"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${body["publishDate"]}</arg>
+<arg>T</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2025-12-07T19:00:06.658819" elapsed="0.000460"/>
+</kw>
+<arg>${body}</arg>
+<arg>${payload}</arg>
+<status status="PASS" start="2025-12-07T19:00:06.654749" elapsed="0.004600"/>
+</kw>
+<status status="PASS" start="2025-12-07T19:00:05.762995" elapsed="0.896524"/>
+</test>
+<test id="s1-t2" name="Buscar book criado pelo ID" line="23">
+<kw name="Get Book By Id" owner="books_keywords">
+<kw name="Get Request" owner="RequestsLibrary">
+<msg time="2025-12-07T19:00:06.660521" level="WARN">Keyword 'RequestsLibrary.Get Request' is deprecated. Please use `GET On Session` instead.</msg>
+<msg time="2025-12-07T19:00:06.864250" level="INFO">GET Request : url=https://fakerestapi.azurewebsites.net/api/v1/Books/0 
+ path_url=/api/v1/Books/0 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2025-12-07T19:00:06.864591" level="INFO">GET Response : url=https://fakerestapi.azurewebsites.net/api/v1/Books/0 
+ status=404, reason=Not Found 
+ headers={'Content-Type': 'application/problem+json; charset=utf-8; v=1.0', 'Date': 'Sun, 07 Dec 2025 22:00:06 GMT', 'Server': 'Kestrel', 'Transfer-Encoding': 'chunked', 'api-supported-versions': '1.0'} 
+ body={"type":"https://tools.ietf.org/html/rfc7231#section-6.5.4","title":"Not Found","status":404,"traceId":"00-8aa4a705628a484d807648100a142c14-7b8596ed4804cd45-00"} 
+ </msg>
+<msg time="2025-12-07T19:00:06.864793" level="INFO">/Users/carinemonte/Documents/NTTDATA/venv/lib/python3.14/site-packages/urllib3/connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'fakerestapi.azurewebsites.net'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-12-07T19:00:06.865182" level="INFO">${response} = &lt;Response [404]&gt;</msg>
+<var>${response}</var>
+<arg>fakeapi</arg>
+<arg>${BOOKS_PATH}/${id}</arg>
+<doc>*DEPRECATED* Please use `GET On Session` instead.</doc>
+<status status="PASS" start="2025-12-07T19:00:06.660494" elapsed="0.204751"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2025-12-07T19:00:06.865500" elapsed="0.000158"/>
+</return>
+<msg time="2025-12-07T19:00:06.866091" level="INFO">${response} = &lt;Response [404]&gt;</msg>
+<var>${response}</var>
+<arg>${BOOK_ID}</arg>
+<status status="PASS" start="2025-12-07T19:00:06.660193" elapsed="0.205983"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${response.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2025-12-07T19:00:06.866565" elapsed="0.001245"/>
+</kw>
+<status status="PASS" start="2025-12-07T19:00:06.659769" elapsed="0.208357"/>
+</test>
+<test id="s1-t3" name="Atualizar título do book mantendo demais campos" line="27">
+<kw name="Get Book By Id" owner="books_keywords">
+<kw name="Get Request" owner="RequestsLibrary">
+<msg time="2025-12-07T19:00:06.869803" level="WARN">Keyword 'RequestsLibrary.Get Request' is deprecated. Please use `GET On Session` instead.</msg>
+<msg time="2025-12-07T19:00:07.072204" level="INFO">GET Request : url=https://fakerestapi.azurewebsites.net/api/v1/Books/0 
+ path_url=/api/v1/Books/0 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2025-12-07T19:00:07.072467" level="INFO">GET Response : url=https://fakerestapi.azurewebsites.net/api/v1/Books/0 
+ status=404, reason=Not Found 
+ headers={'Content-Type': 'application/problem+json; charset=utf-8; v=1.0', 'Date': 'Sun, 07 Dec 2025 22:00:06 GMT', 'Server': 'Kestrel', 'Transfer-Encoding': 'chunked', 'api-supported-versions': '1.0'} 
+ body={"type":"https://tools.ietf.org/html/rfc7231#section-6.5.4","title":"Not Found","status":404,"traceId":"00-607a3dc1b1bfa24ea46f1ecf057da63c-a47dc6e24e21d64c-00"} 
+ </msg>
+<msg time="2025-12-07T19:00:07.072661" level="INFO">/Users/carinemonte/Documents/NTTDATA/venv/lib/python3.14/site-packages/urllib3/connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'fakerestapi.azurewebsites.net'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-12-07T19:00:07.073066" level="INFO">${response} = &lt;Response [404]&gt;</msg>
+<var>${response}</var>
+<arg>fakeapi</arg>
+<arg>${BOOKS_PATH}/${id}</arg>
+<doc>*DEPRECATED* Please use `GET On Session` instead.</doc>
+<status status="PASS" start="2025-12-07T19:00:06.869771" elapsed="0.203359"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2025-12-07T19:00:07.073383" elapsed="0.000170"/>
+</return>
+<msg time="2025-12-07T19:00:07.073983" level="INFO">${response_get} = &lt;Response [404]&gt;</msg>
+<var>${response_get}</var>
+<arg>${BOOK_ID}</arg>
+<status status="PASS" start="2025-12-07T19:00:06.869336" elapsed="0.204717"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${response_get.status_code} in [200, 404]</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2025-12-07T19:00:07.074556" elapsed="0.001321"/>
+</kw>
+<if>
+<branch type="IF" condition="${response_get.status_code} == 200">
+<kw name="Converter Corpo Para Json" owner="books_keywords">
+<var>${book}</var>
+<arg>${response_get}</arg>
+<status status="NOT RUN" start="2025-12-07T19:00:07.077116" elapsed="0.000041"/>
+</kw>
+<kw name="Gerar Novo Titulo" owner="data_factory">
+<var>${novo_titulo}</var>
+<doc>Gera um novo título para teste de atualização.</doc>
+<status status="NOT RUN" start="2025-12-07T19:00:07.077311" elapsed="0.000032"/>
+</kw>
+<kw name="Set To Dictionary" owner="Collections">
+<arg>${book}</arg>
+<arg>title=${novo_titulo}</arg>
+<doc>Adds the given ``key_value_pairs`` and/or ``items`` to the ``dictionary``.</doc>
+<status status="NOT RUN" start="2025-12-07T19:00:07.077528" elapsed="0.000024"/>
+</kw>
+<kw name="Atualizar Book" owner="books_keywords">
+<var>${resp_put}</var>
+<arg>${BOOK_ID}</arg>
+<arg>${book}</arg>
+<status status="NOT RUN" start="2025-12-07T19:00:07.077725" elapsed="0.000027"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${resp_put.status_code} in [200, 404]</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="NOT RUN" start="2025-12-07T19:00:07.077889" elapsed="0.000023"/>
+</kw>
+<status status="NOT RUN" start="2025-12-07T19:00:07.076183" elapsed="0.001771"/>
+</branch>
+<branch type="ELSE">
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-12-07T19:00:07.078321" level="INFO">Registro não encontrado para atualização (comportamento da FakeRest API).</msg>
+<arg>Registro não encontrado para atualização (comportamento da FakeRest API).</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-12-07T19:00:07.078189" elapsed="0.000190"/>
+</kw>
+<status status="PASS" start="2025-12-07T19:00:07.078027" elapsed="0.000397"/>
+</branch>
+<status status="PASS" start="2025-12-07T19:00:07.076097" elapsed="0.002365"/>
+</if>
+<status status="PASS" start="2025-12-07T19:00:06.868554" elapsed="0.210390"/>
+</test>
+<test id="s1-t4" name="Deletar book criado" line="42">
+<kw name="Deletar Book" owner="books_keywords">
+<kw name="Delete Request" owner="RequestsLibrary">
+<msg time="2025-12-07T19:00:07.080535" level="WARN">Keyword 'RequestsLibrary.Delete Request' is deprecated. Please use `DELETE On Session` instead.</msg>
+<msg time="2025-12-07T19:00:07.282512" level="INFO">DELETE Request : url=https://fakerestapi.azurewebsites.net/api/v1/Books/0 
+ path_url=/api/v1/Books/0 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '0'} 
+ body=None 
+ </msg>
+<msg time="2025-12-07T19:00:07.282758" level="INFO">DELETE Response : url=https://fakerestapi.azurewebsites.net/api/v1/Books/0 
+ status=200, reason=OK 
+ headers={'Content-Length': '0', 'Date': 'Sun, 07 Dec 2025 22:00:06 GMT', 'Server': 'Kestrel', 'api-supported-versions': '1.0'} 
+ body=None 
+ </msg>
+<msg time="2025-12-07T19:00:07.282951" level="INFO">/Users/carinemonte/Documents/NTTDATA/venv/lib/python3.14/site-packages/urllib3/connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'fakerestapi.azurewebsites.net'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-12-07T19:00:07.283339" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>fakeapi</arg>
+<arg>${BOOKS_PATH}/${id}</arg>
+<doc>*DEPRECATED* Please use `DELETE On Session` instead.</doc>
+<status status="PASS" start="2025-12-07T19:00:07.080489" elapsed="0.202917"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2025-12-07T19:00:07.283654" elapsed="0.000163"/>
+</return>
+<msg time="2025-12-07T19:00:07.284305" level="INFO">${response_del} = &lt;Response [200]&gt;</msg>
+<var>${response_del}</var>
+<arg>${BOOK_ID}</arg>
+<status status="PASS" start="2025-12-07T19:00:07.079971" elapsed="0.204466"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${response_del.status_code} in [200, 204]</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2025-12-07T19:00:07.284946" elapsed="0.001721"/>
+</kw>
+<status status="PASS" start="2025-12-07T19:00:07.079316" elapsed="0.207644"/>
+</test>
+<test id="s1-t5" name="Tentar deletar book inexistente" line="46">
+<kw name="Calcular Id Inexistente" owner="books_keywords">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2025-12-07T19:00:07.289039" level="INFO">${id_inexistente} = 9999</msg>
+<var>${id_inexistente}</var>
+<arg>${id_existente} + 9999</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2025-12-07T19:00:07.288669" elapsed="0.000409"/>
+</kw>
+<return>
+<value>${id_inexistente}</value>
+<status status="PASS" start="2025-12-07T19:00:07.289150" elapsed="0.000043"/>
+</return>
+<msg time="2025-12-07T19:00:07.289361" level="INFO">${id_inexistente} = 9999</msg>
+<var>${id_inexistente}</var>
+<arg>${BOOK_ID}</arg>
+<status status="PASS" start="2025-12-07T19:00:07.288180" elapsed="0.001210"/>
+</kw>
+<kw name="Deletar Book" owner="books_keywords">
+<kw name="Delete Request" owner="RequestsLibrary">
+<msg time="2025-12-07T19:00:07.290029" level="WARN">Keyword 'RequestsLibrary.Delete Request' is deprecated. Please use `DELETE On Session` instead.</msg>
+<msg time="2025-12-07T19:00:07.489888" level="INFO">DELETE Request : url=https://fakerestapi.azurewebsites.net/api/v1/Books/9999 
+ path_url=/api/v1/Books/9999 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '0'} 
+ body=None 
+ </msg>
+<msg time="2025-12-07T19:00:07.490097" level="INFO">DELETE Response : url=https://fakerestapi.azurewebsites.net/api/v1/Books/9999 
+ status=200, reason=OK 
+ headers={'Content-Length': '0', 'Date': 'Sun, 07 Dec 2025 22:00:07 GMT', 'Server': 'Kestrel', 'api-supported-versions': '1.0'} 
+ body=None 
+ </msg>
+<msg time="2025-12-07T19:00:07.490253" level="INFO">/Users/carinemonte/Documents/NTTDATA/venv/lib/python3.14/site-packages/urllib3/connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'fakerestapi.azurewebsites.net'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-12-07T19:00:07.490600" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>fakeapi</arg>
+<arg>${BOOKS_PATH}/${id}</arg>
+<doc>*DEPRECATED* Please use `DELETE On Session` instead.</doc>
+<status status="PASS" start="2025-12-07T19:00:07.289998" elapsed="0.200669"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2025-12-07T19:00:07.490892" elapsed="0.000142"/>
+</return>
+<msg time="2025-12-07T19:00:07.491411" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>${id_inexistente}</arg>
+<status status="PASS" start="2025-12-07T19:00:07.289654" elapsed="0.201813"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${response.status_code}</arg>
+<arg>404</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2025-12-07T19:00:07.491942" elapsed="0.001435"/>
+</kw>
+<status status="PASS" start="2025-12-07T19:00:07.287376" elapsed="0.206375"/>
+</test>
+<test id="s1-t6" name="Criar book inválido com pageCount negativo" line="52">
+<kw name="Gerar Payload Book Invalido Pagecount Negativo" owner="data_factory">
+<msg time="2025-12-07T19:00:07.495517" level="INFO">${payload} = {'id': 0, 'title': 'Livro de Automação 4187ef20', 'description': 'Book criado via teste automatizado', 'pageCount': -10, 'publishDate': '2025-12-07T22:00:07.495371Z'}</msg>
+<var>${payload}</var>
+<doc>Payload inválido com pageCount negativo para testar validação.</doc>
+<status status="PASS" start="2025-12-07T19:00:07.495096" elapsed="0.000481"/>
+</kw>
+<kw name="Criar Book" owner="books_keywords">
+<kw name="Post Request" owner="RequestsLibrary">
+<msg time="2025-12-07T19:00:07.496599" level="WARN">Keyword 'RequestsLibrary.Post Request' is deprecated. Please use `POST On Session` instead.</msg>
+<msg time="2025-12-07T19:00:07.702078" level="INFO">POST Request : url=https://fakerestapi.azurewebsites.net/api/v1/Books 
+ path_url=/api/v1/Books 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '176', 'Content-Type': 'application/json'} 
+ body=b'{"id": 0, "title": "Livro de Automa\\u00e7\\u00e3o 4187ef20", "description": "Book criado via teste automatizado", "pageCount": -10, "publishDate": "2025-12-07T22:00:07.495371Z"}' 
+ </msg>
+<msg time="2025-12-07T19:00:07.702355" level="INFO">POST Response : url=https://fakerestapi.azurewebsites.net/api/v1/Books 
+ status=200, reason=OK 
+ headers={'Content-Type': 'application/json; charset=utf-8; v=1.0', 'Date': 'Sun, 07 Dec 2025 22:00:07 GMT', 'Server': 'Kestrel', 'Transfer-Encoding': 'chunked', 'api-supported-versions': '1.0'} 
+ body={"id":0,"title":"Livro de Automação 4187ef20","description":"Book criado via teste automatizado","pageCount":-10,"excerpt":null,"publishDate":"2025-12-07T22:00:07.495371Z"} 
+ </msg>
+<msg time="2025-12-07T19:00:07.702551" level="INFO">/Users/carinemonte/Documents/NTTDATA/venv/lib/python3.14/site-packages/urllib3/connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'fakerestapi.azurewebsites.net'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-12-07T19:00:07.702934" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>fakeapi</arg>
+<arg>${BOOKS_PATH}</arg>
+<arg>json=${payload}</arg>
+<doc>*DEPRECATED* Please use `POST On Session` instead.</doc>
+<status status="PASS" start="2025-12-07T19:00:07.496535" elapsed="0.206465"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2025-12-07T19:00:07.703251" elapsed="0.000163"/>
+</return>
+<msg time="2025-12-07T19:00:07.703935" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>${payload}</arg>
+<status status="PASS" start="2025-12-07T19:00:07.495971" elapsed="0.208062"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-12-07T19:00:07.705456" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${response.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-12-07T19:00:07.704420" elapsed="0.001147"/>
+</kw>
+<status status="PASS" start="2025-12-07T19:00:07.494256" elapsed="0.211592"/>
+</test>
+<kw name="Delete All Sessions" owner="RequestsLibrary" type="TEARDOWN">
+<msg time="2025-12-07T19:00:07.707013" level="INFO">Deleting All Sessions</msg>
+<doc>Removes all the session objects</doc>
+<status status="PASS" start="2025-12-07T19:00:07.706904" elapsed="0.000274"/>
+</kw>
+<status status="PASS" start="2025-12-07T19:00:05.676826" elapsed="2.030401"/>
+</suite>
+<statistics>
+<total>
+<stat pass="6" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat pass="6" fail="0" skip="0" id="s1" name="Books Suite">Books Suite</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2025-12-07T19:00:05.764027" level="WARN">Keyword 'RequestsLibrary.Post Request' is deprecated. Please use `POST On Session` instead.</msg>
+<msg time="2025-12-07T19:00:06.652201" level="WARN">Keyword 'RequestsLibrary.To Json' is deprecated. Please use ${resp.json()} instead. Have a look at the improved HTML output as pretty printing replacement.</msg>
+<msg time="2025-12-07T19:00:06.660521" level="WARN">Keyword 'RequestsLibrary.Get Request' is deprecated. Please use `GET On Session` instead.</msg>
+<msg time="2025-12-07T19:00:06.869803" level="WARN">Keyword 'RequestsLibrary.Get Request' is deprecated. Please use `GET On Session` instead.</msg>
+<msg time="2025-12-07T19:00:07.080535" level="WARN">Keyword 'RequestsLibrary.Delete Request' is deprecated. Please use `DELETE On Session` instead.</msg>
+<msg time="2025-12-07T19:00:07.290029" level="WARN">Keyword 'RequestsLibrary.Delete Request' is deprecated. Please use `DELETE On Session` instead.</msg>
+<msg time="2025-12-07T19:00:07.496599" level="WARN">Keyword 'RequestsLibrary.Post Request' is deprecated. Please use `POST On Session` instead.</msg>
+</errors>
+</robot>
